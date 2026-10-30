@@ -1,6 +1,6 @@
 import { getProject, projects, type Project } from '@/lib/projects';
 import { allSkills, certifications, education } from '@/lib/resume';
-import { SITE_URL, site, socials } from '@/lib/site';
+import { SECONDARY_SITE_URL, SITE_URL, site, socials } from '@/lib/site';
 import portrait from '@/asset/danielagbeni.png';
 
 /**
@@ -58,7 +58,7 @@ export function personNode(): JsonLdNode {
       telephone: site.phoneE164,
       availableLanguage: ['English'],
     },
-    sameAs: [...socials.map((social) => social.url), `${SITE_URL}/llms.txt`],
+    sameAs: [...socials.map((social) => social.url), SECONDARY_SITE_URL, `${SITE_URL}/llms.txt`],
   };
 }
 
@@ -110,6 +110,13 @@ export function homeGraph(): JsonLdNode {
         '@id': WEBSITE_ID,
         url: SITE_URL,
         name: `${site.name} | ${site.role}`,
+        alternateName: [
+          `${site.name} Portfolio`,
+          site.domain,
+          site.secondaryDomain,
+          SECONDARY_SITE_URL,
+        ],
+        sameAs: [SECONDARY_SITE_URL],
         inLanguage: 'en',
         publisher: { '@id': PERSON_ID },
       },

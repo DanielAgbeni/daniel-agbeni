@@ -72,7 +72,7 @@ export default function ResumePage() {
             </li>
             <li>
               <a href={site.url} className="underline decoration-line underline-offset-4 hover:text-fg">
-                danielagbeni.algiz.tech
+                {site.domain}
               </a>
             </li>
           </ul>

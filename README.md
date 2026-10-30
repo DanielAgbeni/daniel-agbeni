@@ -1,6 +1,6 @@
 # Daniel Agbeni — Portfolio
 
-Portfolio and printable CV for **Daniel Agbeni Oluwafemi** ([danielagbeni.algiz.tech](https://danielagbeni.algiz.tech)), Full-Stack Software Developer.
+Portfolio and printable CV for **Daniel Agbeni Oluwafemi** ([danielagbeni.dev](https://danielagbeni.dev) / [danielagbeni.algiz.tech](https://danielagbeni.algiz.tech)), Full-Stack Software Developer.
 
 ## Architecture
 

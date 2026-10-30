@@ -66,7 +66,8 @@ ${job.points.map((pt) => `- ${pt}`).join('\n')}
 - **Primary Profiles:**
   - GitHub: ${github.url}
   - LinkedIn: ${linkedin.url}
-  - Portfolio: ${SITE_URL}
+  - Portfolio (Primary): ${SITE_URL}
+  - Connected Domain (Mirror): ${site.secondaryUrl}
 ${socials.filter((s) => !s.primary).map((s) => `  - ${s.label}: ${s.url}`).join('\n')}
 
 ---

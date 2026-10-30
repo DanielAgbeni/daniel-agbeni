@@ -41,7 +41,8 @@ export async function GET() {
 - **Phone / WhatsApp**: ${site.phoneDisplay} (${site.phoneE164})
 - **GitHub**: ${github.url}
 - **LinkedIn**: ${linkedin.url}
-- **Portfolio Website**: ${SITE_URL}
+- **Portfolio Website (Primary)**: ${SITE_URL}
+- **Connected Mirror Domain**: ${site.secondaryUrl}
 
 ---
 

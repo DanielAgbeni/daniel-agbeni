@@ -47,6 +47,9 @@ export const metadata: Metadata = {
   keywords: [
     site.name,
     site.fullName,
+    'danielagbeni.dev',
+    'danielagbeni.algiz.tech',
+    'daniel agbeni dev',
     'Full-Stack Software Developer',
     'Full-Stack Engineer',
     'React Native Developer',

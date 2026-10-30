@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
             >
               DA
             </div>
-            <span style={{ fontSize: '22px', color: '#a1a1aa', fontWeight: 500 }}>danielagbeni.algiz.tech</span>
+            <span style={{ fontSize: '22px', color: '#a1a1aa', fontWeight: 500 }}>{site.domain}</span>
           </div>
           <div
             style={{

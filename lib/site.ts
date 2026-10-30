@@ -14,7 +14,13 @@ export interface SocialProfile {
   primary: boolean;
 }
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://danielagbeni.algiz.tech').replace(/\/$/, '');
+export const PRIMARY_DOMAIN = 'danielagbeni.dev';
+export const SECONDARY_DOMAIN = 'danielagbeni.algiz.tech';
+
+export const PRIMARY_SITE_URL = `https://${PRIMARY_DOMAIN}`;
+export const SECONDARY_SITE_URL = `https://${SECONDARY_DOMAIN}`;
+
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? PRIMARY_SITE_URL).replace(/\/$/, '');
 
 export const site = {
   name: 'Daniel Agbeni',
@@ -33,7 +39,10 @@ export const site = {
   phoneE164: '+2349041995875',
   whatsappNumber: '2349041995875',
   twitterHandle: '@Agbeni_Daniel',
+  domain: PRIMARY_DOMAIN,
+  secondaryDomain: SECONDARY_DOMAIN,
   url: SITE_URL,
+  secondaryUrl: SECONDARY_SITE_URL,
 } as const;
 
 export const socials: readonly SocialProfile[] = [
