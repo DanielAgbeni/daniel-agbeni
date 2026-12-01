@@ -4,6 +4,7 @@ import { FaGithub } from 'react-icons/fa6';
 import { ProjectVisual } from '@/components/projects/ProjectVisual';
 import { Section } from '@/components/ui/Section';
 import { projects, type Project } from '@/lib/projects';
+import { enterDelay } from '@/lib/style';
 
 const featured = projects.filter((project) => project.featured);
 const more = projects.filter((project) => !project.featured);
@@ -17,10 +18,13 @@ function ExternalLinks({ project }: { project: Project }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Visit the ${project.name} live site (opens in new tab)`}
-          className="inline-flex min-h-6 items-center gap-1 text-fg underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
+          className="group/link inline-flex min-h-6 items-center gap-1 text-fg underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
         >
           Live site
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowUpRight
+            className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+            aria-hidden="true"
+          />
         </a>
       ) : null}
       {project.repoUrl ? (
@@ -57,7 +61,7 @@ function StackList({ stack, limit }: { stack: string[]; limit: number }) {
 function FeaturedProject({ project, index }: { project: Project; index: number }) {
   const href = `/projects/${project.slug}`;
   return (
-    <article className="reveal group relative grid overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-shadow duration-300 hover:shadow-lift md:grid-cols-2">
+    <article className="reveal group relative grid overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-fg/25 hover:shadow-lift md:grid-cols-2">
       <ProjectVisual
         project={project}
         sizes="(min-width: 1152px) 576px, (min-width: 768px) 50vw, 100vw"
@@ -90,9 +94,9 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-2">
           <ExternalLinks project={project} />
-          <span aria-hidden="true" className="inline-flex items-center gap-1 text-sm font-semibold text-fg transition-transform group-hover:translate-x-0.5">
+          <span aria-hidden="true" className="inline-flex items-center gap-1 text-sm font-semibold text-fg transition-colors group-hover:text-accent">
             Case study
-            <ArrowUpRight className="h-4 w-4" />
+            <ArrowUpRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </span>
         </div>
       </div>
@@ -102,10 +106,13 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const href = `/projects/${project.slug}`;
   return (
-    <article className="reveal group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-shadow duration-300 hover:shadow-lift">
+    <article
+      style={enterDelay((index % 3) * 75)}
+      className="reveal group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-fg/25 hover:shadow-lift"
+    >
       <ProjectVisual project={project} sizes="(min-width: 1024px) 368px, (min-width: 640px) 50vw, 100vw" className="aspect-[16/10] border-b border-line" />
       <div className="flex flex-1 flex-col gap-4 p-6">
         <p className="text-xs font-medium text-accent">{project.category}</p>
@@ -119,8 +126,12 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
         <p className="text-sm leading-relaxed text-muted">{project.summary}</p>
         <StackList stack={project.stack} limit={4} />
-        <div className="mt-auto pt-2">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
           <ExternalLinks project={project} />
+          <span aria-hidden="true" className="inline-flex items-center gap-1 text-xs font-semibold text-muted transition-colors group-hover:text-fg">
+            Case study
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </span>
         </div>
       </div>
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl ring-2 ring-accent ring-offset-2 ring-offset-bg opacity-0 transition-opacity group-has-[a:focus-visible]:opacity-100" />
@@ -142,8 +153,8 @@ export function ProjectsSection() {
       </div>
       {more.length > 0 ? (
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {more.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {more.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
       ) : null}

@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { ThemeProvider } from '@/components/theme-provider';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { allSkills } from '@/lib/resume';
 import { SITE_URL, site } from '@/lib/site';
 
@@ -60,6 +61,7 @@ export const metadata: Metadata = {
     'Remote Full-Stack Developer',
     'GARRO Graph Attention Routing',
     'UploadDoc',
+    'Lodana Paris',
     'JLance',
     'Algiz Wallet',
     'Buabed Banafa Perfumes',
@@ -127,6 +129,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to main content
           </a>
+          <ScrollReveal />
           <Navbar />
           <div className="flex-1">{children}</div>
           <Footer />

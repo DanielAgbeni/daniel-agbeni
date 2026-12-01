@@ -32,9 +32,9 @@ export function Hero() {
           </p>
 
           <div className="enter mt-9 flex flex-wrap items-center gap-3" style={enterDelay(240)}>
-            <ButtonLink href="/#projects">
+            <ButtonLink href="/#projects" className="group">
               View projects
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
             </ButtonLink>
             <ButtonLink href="/#contact" variant="secondary">
               Get in touch
@@ -47,7 +47,7 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${profile.label} profile (opens in new tab)`}
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-fg shadow-card transition-colors hover:border-fg/40"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold text-fg shadow-card transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-fg/40 hover:shadow-lift active:scale-[0.98]"
               >
                 <SocialIcon id={profile.id} className="h-4 w-4" />
                 <span>{profile.label}</span>
@@ -56,18 +56,22 @@ export function Hero() {
           </div>
         </div>
 
-        <figure className="enter relative mx-auto w-full max-w-sm md:max-w-none" style={enterDelay(120)}>
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-lift">
+        <figure className="enter group relative mx-auto w-full max-w-sm md:max-w-none" style={enterDelay(120)}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-accent/10 opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
+          />
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-lift outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
             <Image
               src={portrait}
               alt={`Portrait of ${site.name}`}
               priority
               placeholder="blur"
               sizes="(min-width: 1152px) 440px, (min-width: 768px) 40vw, 384px"
-              className="aspect-[4/5] w-full object-cover object-[55%_center]"
+              className="aspect-[4/5] w-full object-cover object-[55%_center] transition-transform duration-700 ease-out group-hover:scale-[1.015] motion-reduce:transition-none"
             />
           </div>
-          <figcaption className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
+          <figcaption className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1.5 text-xs font-medium text-white backdrop-blur-sm">
             <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
             {site.location} · Remote / Relocation
           </figcaption>

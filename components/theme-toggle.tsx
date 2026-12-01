@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
@@ -18,9 +18,11 @@ function useHydrated(): boolean {
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const hydrated = useHydrated();
+  const [animateSwap, setAnimateSwap] = useState(false);
   const isDark = hydrated && resolvedTheme === 'dark';
 
   const toggle = useCallback(() => {
+    setAnimateSwap(true);
     setTheme(isDark ? 'light' : 'dark');
   }, [isDark, setTheme]);
 
@@ -29,10 +31,14 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={hydrated ? `Switch to ${isDark ? 'light' : 'dark'} theme` : 'Toggle theme'}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+      className="relative inline-flex h-11 w-11 items-center justify-center rounded-full text-muted transition-[background-color,color,transform] duration-200 hover:bg-surface-2 hover:text-fg active:scale-95"
     >
       {hydrated ? (
-        isDark ? <Sun className="h-[18px] w-[18px]" aria-hidden="true" /> : <Moon className="h-[18px] w-[18px]" aria-hidden="true" />
+        isDark ? (
+          <Sun key="sun" className={`h-[18px] w-[18px] ${animateSwap ? 'theme-icon-swap' : ''}`} aria-hidden="true" />
+        ) : (
+          <Moon key="moon" className={`h-[18px] w-[18px] ${animateSwap ? 'theme-icon-swap' : ''}`} aria-hidden="true" />
+        )
       ) : (
         <span className="h-[18px] w-[18px]" aria-hidden="true" />
       )}

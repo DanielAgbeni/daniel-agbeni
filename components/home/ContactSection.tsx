@@ -6,6 +6,7 @@ import { Section } from '@/components/ui/Section';
 import { SocialIcon } from '@/components/ui/SocialIcon';
 import { buttonClasses } from '@/components/ui/ButtonLink';
 import { github, linkedin, mailtoHref, site, whatsappHref } from '@/lib/site';
+import { enterDelay } from '@/lib/style';
 
 type Channel = 'email' | 'whatsapp';
 
@@ -262,7 +263,7 @@ export function ContactSection() {
                   href={profile.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-5 shadow-card transition-colors hover:border-fg/40"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-line bg-surface p-5 shadow-card transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-fg/40 hover:shadow-lift"
                 >
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-subtle">{profile.label}</p>
@@ -270,7 +271,7 @@ export function ContactSection() {
                       /{profile.handle}
                     </p>
                   </div>
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-2 text-fg transition-colors group-hover:bg-accent group-hover:text-accent-fg">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-2 text-fg transition-[background-color,color,transform] duration-200 group-hover:scale-105 group-hover:bg-accent group-hover:text-accent-fg">
                     <SocialIcon id={profile.id} className="h-4 w-4" />
                   </span>
                 </a>
@@ -300,6 +301,7 @@ export function ContactSection() {
         <form
           onSubmit={handleSubmit}
           noValidate
+          style={enterDelay(80)}
           className="reveal rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8"
         >
           <h3 className="text-lg font-semibold tracking-tight text-fg">Send a direct message</h3>

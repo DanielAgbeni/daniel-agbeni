@@ -1,4 +1,6 @@
+import { projects } from '@/lib/projects';
 import { site } from '@/lib/site';
+import { enterDelay } from '@/lib/style';
 
 interface Stat {
   value: string;
@@ -8,7 +10,7 @@ interface Stat {
 /** Every figure here is taken from the CV or the GARRO benchmark results. */
 const stats: readonly Stat[] = [
   { value: '2023', label: 'Shipping production web and mobile apps since' },
-  { value: '6', label: 'Featured projects across web, mobile, backend and ML' },
+  { value: String(projects.length), label: 'Featured projects across web, mobile, backend and ML' },
   { value: '30+', label: 'Developers mentored in production React' },
   { value: '55%', label: 'Lower latency than OSPF in my GARRO routing research' },
 ];
@@ -33,9 +35,9 @@ export function About() {
           </div>
         </div>
 
-        <dl className="reveal grid grid-cols-2 gap-px self-start overflow-hidden rounded-2xl border border-line bg-line">
+        <dl style={enterDelay(80)} className="reveal grid grid-cols-2 gap-px self-start overflow-hidden rounded-2xl border border-line bg-line shadow-card">
           {stats.map((stat) => (
-            <div key={stat.label} className="flex flex-col-reverse gap-2 bg-surface p-6">
+            <div key={stat.label} className="flex flex-col-reverse gap-2 bg-surface p-6 transition-colors duration-200 hover:bg-surface-2/60">
               <dt className="text-sm leading-snug text-muted">{stat.label}</dt>
               <dd className="text-4xl font-semibold tracking-tight text-fg [font-variant-numeric:tabular-nums]">{stat.value}</dd>
             </div>

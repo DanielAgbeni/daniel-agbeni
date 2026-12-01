@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Benchmark } from '@/lib/projects';
 
 const latencyFormatter = new Intl.NumberFormat('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -20,13 +21,18 @@ export function BenchmarkChart({ benchmark, variant = 'compact' }: BenchmarkChar
         <span className="text-xs text-subtle">lower is better</span>
       </figcaption>
       <ul className="space-y-2.5">
-        {benchmark.rows.map((row) => (
+        {benchmark.rows.map((row, index) => (
           <li key={row.name} className="grid grid-cols-[5.5rem_1fr_4.25rem] items-center gap-3 text-xs sm:grid-cols-[6.5rem_1fr_4.5rem]">
             <span className={row.highlight ? 'font-semibold text-fg' : 'text-muted'}>{row.name}</span>
             <span className="h-2.5 overflow-hidden rounded-full bg-line/70" aria-hidden="true">
               <span
-                className={`block h-full origin-left rounded-full ${row.highlight ? 'bg-accent' : 'bg-subtle/50'}`}
-                style={{ transform: `scaleX(${row.latencyMs / maxLatency})` }}
+                className={`reveal-bar block h-full origin-left rounded-full ${row.highlight ? 'bg-accent' : 'bg-subtle/50'}`}
+                style={
+                  {
+                    '--bar-scale': String(row.latencyMs / maxLatency),
+                    '--bar-delay': `${90 + index * 55}ms`,
+                  } as CSSProperties
+                }
               />
             </span>
             <span className={`text-right font-mono [font-variant-numeric:tabular-nums] ${row.highlight ? 'font-semibold text-fg' : 'text-muted'}`}>
