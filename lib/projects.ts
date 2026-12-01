@@ -117,6 +117,37 @@ export const projects: readonly Project[] = [
     keywords: ['document management platform', 'RBAC', 'JWT authentication', 'Cloudflare R2', 'React Native app', 'Socket.io', 'Expo'],
   },
   {
+    slug: 'lodana-paris',
+    name: 'Lodana Paris',
+    tagline: 'Luxury fragrance house & full-stack storefront',
+    summary:
+      'Full-stack Next.js luxury fragrance platform with a dual-atmosphere editorial storefront, custom Admin CMS, scent discovery and concierge checkout.',
+    overview: [
+      'Lodana Paris (“The Light of Love, Forever.”) is a luxury fragrance house evolved from Luce d’Amore. The platform pairs an editorial brand showcase—covering the house story, philosophy and journal—with a boutique Eau de Parfum storefront.',
+      'I architected and built both the frontend and backend in Next.js with TypeScript and Tailwind CSS. On the storefront, visitors explore creations in dark or light atmosphere modes, use an interactive scent-discovery flow, curate a saved-signatures shortlist, manage a live shopping bag drawer and arrange orders through a personalised WhatsApp concierge workflow.',
+      'Behind the storefront, Next.js API Routes, Server Actions and a custom Admin CMS power catalogue operations—giving the house control over fragrances, olfactory notes, pricing, stock levels, editorial journal entries and Private Dispatches newsletter sign-ups.',
+    ],
+    category: 'E-Commerce',
+    role: 'Full-stack developer',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Server Actions', 'Admin CMS'],
+    highlights: [
+      'Architected and built the full-stack luxury storefront and brand house platform end to end with Next.js, TypeScript and Tailwind CSS.',
+      'Engineered a custom Admin CMS backed by Next.js API Routes and Server Actions to manage fragrances, olfactory notes, pricing, stock and journal dispatches.',
+      'Implemented a dual-atmosphere (dark/light) editorial design system, interactive scent discovery, saved-signatures shortlist, shopping bag drawer and WhatsApp concierge checkout.',
+    ],
+    liveUrl: 'https://www.lodanaparis.com',
+    image: '/projects/lodana-paris.png',
+    featured: false,
+    keywords: [
+      'Lodana Paris',
+      'luxury fragrance e-commerce',
+      'Next.js full-stack storefront',
+      'custom Admin CMS',
+      'Next.js Server Actions',
+      'perfume brand website',
+    ],
+  },
+  {
     slug: 'jlance',
     name: 'JLance',
     tagline: 'Managed project delivery platform',
